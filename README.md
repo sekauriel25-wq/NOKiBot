@@ -53,7 +53,7 @@ Dans Apps Script : **Paramètres du projet ⚙ → Propriétés du script → Aj
 | `VIP_PRICE` | Optionnel | Prix affiché de l'adhésion VIP, par ex. `5 € / mois`. Vide = montant communiqué par l'équipe. |
 | `VIP_DETAILS` | Optionnel | Description de l'adhésion VIP. Vide = texte par défaut prudent, sans promesse de gain. |
 
-**Trouver son `ADMIN_CHAT_ID`** : écris à ton bot depuis Telegram, puis appelle `getWebhookInfo()` ? Non — le plus simple est d'utiliser un bot d'identité gratuit (par ex. `@userinfobot`) qui renvoie ton identifiant numérique, ou `getUpdates` depuis Apps Script. L'identifiant d'un chat privé est un nombre (souvent 9 à 10 chiffres).
+**Trouver son `ADMIN_CHAT_ID`** : le plus simple est d'ouvrir un bot d'identité gratuit (par ex. `@userinfobot`) dans Telegram, qui renvoie ton identifiant numérique. Ton `chat_id` privé est ce nombre (souvent 9 à 10 chiffres).
 
 ## Déploiement pas à pas (éditeur Apps Script, aucune installation)
 
