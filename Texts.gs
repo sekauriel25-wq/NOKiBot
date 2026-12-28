@@ -159,11 +159,6 @@ function responsibleText_() {
     'Tu peux aussi contacter l\'assistance du bot pour en parler.\n\n' + footer_();
 }
 
-/** Message d'un utilisateur mineur ou non vérifié qui tente une autre action. */
-function gateReminderText_() {
-  return '🔞 Merci de confirmer d\'abord que tu as 18 ans ou plus avec /start.';
-}
-
 /** Message par défaut pour un message texte libre d'un adulte vérifié. */
 function fallbackText_() {
   return '🤖 Je n\'ai pas compris ta demande.\n\nUtilise le menu ci-dessous ou envoie /aide pour la liste des commandes.';

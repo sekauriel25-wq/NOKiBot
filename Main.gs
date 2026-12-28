@@ -52,7 +52,9 @@ function setWebhook_() {
   if (!getProperty_(PROP_KEYS.WEBHOOK_SECRET)) {
     setProperty_(PROP_KEYS.WEBHOOK_SECRET, Utilities.getUuid().replace(/-/g, ''));
   }
-  var baseUrl = ScriptApp.getService().getUrl();
+  // WEBAPP_URL est prioritaire : permet d'utiliser l'URL /exec copiée lors du déploiement
+  // (depuis l'éditeur, ScriptApp.getService().getUrl() peut renvoyer une URL /dev).
+  var baseUrl = getProperty_(PROP_KEYS.WEBAPP_URL) || ScriptApp.getService().getUrl();
   if (!baseUrl) {
     throw new Error('Déploie d\'abord l\'application web (voir README.md) puis relance cette fonction.');
   }
@@ -94,6 +96,7 @@ function statusConfiguration() {
   var keys = [
     PROP_KEYS.TOKEN,
     PROP_KEYS.WEBHOOK_SECRET,
+    PROP_KEYS.WEBAPP_URL,
     PROP_KEYS.ADMIN_CHAT_ID,
     PROP_KEYS.SUPPORT_USERNAME,
     PROP_KEYS.OFFERS_TEXT,
