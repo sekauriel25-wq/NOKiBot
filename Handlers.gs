@@ -152,6 +152,11 @@ function handleCallbackQuery_(cq) {
     return;
   }
 
+  // Quitter l'écran Assistance annule une éventuelle écriture en attente.
+  if (data !== 'sup:write') {
+    clearSupportPending_(chatId);
+  }
+
   switch (data) {
     case 'm:home':
       editOrSend_(chatId, messageId, menuText_(), mainMenuKeyboard_());
