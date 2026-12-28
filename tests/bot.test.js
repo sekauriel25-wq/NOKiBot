@@ -315,7 +315,7 @@ test('VIP : demande transmise à l\'administrateur, statut en attente, pas de do
   const vip = bot.lastMessageFor(85);
   bot.click(85, vip.message_id, 'vip:req');
   const asked = bot.lastMessageFor(85);
-  assert.match(asked.text, /demande d'adhésion VIP enregistrée/);
+  assert.match(asked.text, /Demande d'adhésion VIP enregistrée/);
   assert.match(asked.text, /Aucun paiement n'est débité/);
   assert.equal(storedUser(bot, 85).vip, 'pending');
 
@@ -360,9 +360,10 @@ test('Administration : /vip active le VIP, /vipoff le retire, un non-admin est r
   assert.equal(storedUser(bot, 86).vip, 'active');
   assert.match(bot.lastMessageFor(9001).text, /VIP activé pour 86/);
 
-  // L'écran VIP affiche le statut actif.
+  // L'écran VIP (message du menu édité) affiche le statut actif.
   bot.click(86, menu.message_id, 'm:vip');
-  assert.match(bot.lastMessageFor(86).text, /Membre VIP actif/);
+  const vipScreen = bot.messagesFor(86).find((m) => m.message_id === menu.message_id);
+  assert.match(vipScreen.text, /Membre VIP actif/);
 
   // L'administrateur retire le VIP.
   bot.sendText(9001, '/vipoff 86');
@@ -628,7 +629,10 @@ test('Sécurité : le jeton n\'apparaît dans aucun message, bouton, journal ni 
 
   assert.equal(visible.includes(DEFAULT_TOKEN), false, 'le jeton ne doit jamais être visible');
   assert.equal(visible.includes(SECRET), false, 'le secret du webhook ne doit jamais être visible');
-  assert.ok(bot.state.messages.length > 5, 'le parcours complet a bien été exécuté');
+  // Le parcours a réellement été exécuté : messages utilisateur et transmission VIP à l'admin.
+  assert.ok(bot.messagesFor(95).length >= 3, 'plusieurs messages envoyés à l\'utilisateur');
+  assert.equal(bot.messagesFor(9001).length, 1, 'demande VIP transmise à l\'administrateur');
+  assert.equal(storedUser(bot, 95).vip, 'pending');
 
   // Le jeton n'est stocké que dans la propriété prévue.
   const keysWithToken = Object.keys(bot.state.properties)
