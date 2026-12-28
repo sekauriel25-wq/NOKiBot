@@ -58,6 +58,9 @@ function handleCommand_(chatId, text, username) {
   var parts = text.split(/\s+/);
   var cmd = parts[0].toLowerCase().replace(/@.*$/, '');
 
+  // Toute commande annule une écriture d'assistance en cours.
+  clearSupportPending_(chatId);
+
   if (handleAdminCommand_(chatId, cmd, parts)) return;
 
   if (cmd === '/start') {
@@ -74,9 +77,6 @@ function handleCommand_(chatId, text, username) {
     return;
   }
 
-  // Toute autre commande annule une écriture d'assistance en cours.
-  clearSupportPending_(chatId);
-
   var current = getUser_(chatId);
   if (current.denied) {
     sendMessage_(chatId, deniedText_());
@@ -89,7 +89,6 @@ function handleCommand_(chatId, text, username) {
 
   switch (cmd) {
     case '/menu':
-    case '/start@':
       sendMessage_(chatId, welcomeText_(), mainMenuKeyboard_());
       return;
     case '/jeu':
@@ -119,6 +118,13 @@ function handleCallbackQuery_(cq) {
   var username = (cq.from && cq.from.username) || '';
   var user = getUser_(chatId);
 
+  // Un refus reste définitif jusqu'à ce que l'administrateur réinitialise l'accès
+  // (/unblock) : un ancien bouton « J'ai 18 ans ou plus » ne doit pas débloquer.
+  if (user.denied) {
+    editOrSend_(chatId, messageId, deniedText_());
+    return;
+  }
+
   if (data === 'age:yes') {
     withUserLock_(function () {
       var u = getUser_(chatId);
@@ -140,11 +146,7 @@ function handleCallbackQuery_(cq) {
     return;
   }
 
-  // Tout le reste exige une majorité confirmée.
-  if (user.denied) {
-    editOrSend_(chatId, messageId, deniedText_());
-    return;
-  }
+  // Toutes les autres actions exigent une majorité confirmée.
   if (!user.adult) {
     editOrSend_(chatId, messageId, gateText_(), ageGateKeyboard_());
     return;

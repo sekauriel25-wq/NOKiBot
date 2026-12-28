@@ -1,0 +1,12 @@
+{
+  "name": "nokibot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOKiBot — bot Telegram en Google Apps Script (menu, démos virtuelles Aviator et Penalty Shoot, offres, VIP, assistance, accès 18+)",
+  "scripts": {
+    "test": "node --test tests/bot.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
