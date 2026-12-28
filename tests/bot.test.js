@@ -499,7 +499,7 @@ test('Commandes : /aide, /jeu, /menu, /annuler et commande inconnue (en françai
   bot.sendText(94, '/inconnue');
   assert.match(bot.lastMessageFor(94).text, /Commande inconnue/);
 
-  bot.sendText(94, 'n'importe quoi');
+  bot.sendText(94, "n'importe quoi");
   assert.match(bot.lastMessageFor(94).text, /Je n'ai pas compris/);
 });
 
